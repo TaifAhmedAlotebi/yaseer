@@ -16,6 +16,45 @@ function monthLengths(y) {
   return `<div class="tbl-wrap"><table><thead><tr><th>#</th><th>الشهر</th><th>يبدأ (أم القرى)</th><th>عدد الأيام في ${y} هـ</th></tr></thead><tbody>${HIJRI_MONTHS.map((m, i) => { const g = toGregorian(y, i + 1, 1); return `<tr><td>${i + 1}</td><td>${m}</td><td>${formatGregorian(g)}</td><td>${hijriMonthLength(y, i + 1)}</td></tr>`; }).join('')}</tbody></table></div>`;
 }
 
+
+function yearCalendar(y) {
+  const DAYS = ['أحد', 'اثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة', 'سبت'];
+  return HIJRI_MONTHS.map((name, i) => {
+    const m = i + 1, start = toGregorian(y, m, 1), len = hijriMonthLength(y, m);
+    let cells = '', row = '';
+    for (let k = 0; k < start.getUTCDay(); k++) row += '<td></td>';
+    for (let d = 1; d <= len; d++) {
+      const g = new Date(start.getTime() + (d - 1) * 864e5);
+      row += `<td><b>${d}</b><span>${g.getUTCDate()}${g.getUTCDate() === 1 || d === 1 ? ' ' + GREG_MONTHS[g.getUTCMonth()] : ''}</span></td>`;
+      if ((start.getUTCDay() + d) % 7 === 0 || d === len) { cells += `<tr>${row}</tr>`; row = ''; }
+    }
+    return `<h3 id="m${m}">${m}. ${name} ${y} هـ <small style="font-weight:400;color:var(--muted)">(${len} يومًا، يبدأ ${weekday(start)} ${formatGregorian(start)})</small></h3><table class="cal"><thead><tr>${DAYS.map((x) => `<th>${x}</th>`).join('')}</tr></thead><tbody>${cells}</tbody></table>`;
+  }).join('');
+}
+
+function yearSummary(y) {
+  return `<div class="tbl-wrap"><table><thead><tr><th>الشهر</th><th>البداية</th><th>النهاية</th><th>الأيام</th></tr></thead><tbody>${HIJRI_MONTHS.map((n, i) => { const a = toGregorian(y, i + 1, 1), len = hijriMonthLength(y, i + 1), b = new Date(a.getTime() + (len - 1) * 864e5); return `<tr><td><a href="#m${i + 1}">${n}</a></td><td>${weekday(a)} ${formatGregorian(a)}</td><td>${formatGregorian(b)}</td><td>${len}</td></tr>`; }).join('')}</tbody></table></div>`;
+}
+
+function calendarGuide(y) {
+  const a = toGregorian(y, 1, 1), b = toGregorian(y + 1, 1, 1), ram = toGregorian(y, 9, 1), fitr = toGregorian(y, 10, 1), adha = toGregorian(y, 12, 10);
+  return {
+    slug: `hijri-calendar-${y}`, cat: 'dates', updated: '2026-12-10',
+    title: `تقويم ${y} هجري كامل مع الميلادي (أم القرى)`,
+    h1: `تقويم ${y} هـ كاملًا مع التاريخ الميلادي`,
+    desc: `تقويم السنة الهجرية ${y} شهرًا شهرًا بتقويم أم القرى مع التاريخ الميلادي لكل يوم، وبداية ونهاية كل شهر، ومواعيد رمضان والعيدين.`,
+    keywords: [`تقويم ${y}`, `${y} هجري`, 'التقويم الهجري', 'تقويم ام القرى'],
+    tools: ['hijri-calendar', 'hijri-gregorian-converter', 'ramadan-countdown'], guides: ['hijri-months', 'umm-al-qura-calendar'], faqs: ['current-hijri-year'],
+    body: `<p class="answer">السنة <strong>${y} هـ</strong> تبدأ يوم ${weekday(a)} ${formatGregorian(a)} وتنتهي يوم ${weekday(new Date(b - 864e5))} ${formatGregorian(new Date(b - 864e5))}، وعدد أيامها <strong>${daysBetween(a, b)} يومًا</strong> حسب تقويم أم القرى.</p>
+<h2>أهم المواعيد</h2>
+<ul><li>1 رمضان ${y}: ${weekday(ram)} ${formatGregorian(ram)}</li><li>عيد الفطر (1 شوال): ${weekday(fitr)} ${formatGregorian(fitr)}</li><li>عيد الأضحى (10 ذو الحجة): ${weekday(adha)} ${formatGregorian(adha)}</li></ul>
+<div class="note">مواعيد رمضان والعيدين تُعلن رسميًا بالرؤية وقد تختلف بيوم عن التقويم.</div>
+<h2>ملخص الأشهر</h2>${yearSummary(y)}
+<h2>التقويم شهرًا شهرًا</h2><p>الرقم الكبير هو اليوم الهجري، والصغير تحته اليوم الميلادي. يمكنك طباعة الصفحة من المتصفح، أو عرض شهر واحد في <a href="../../tools/hijri-calendar/">التقويم الهجري التفاعلي</a>.</p>
+${yearCalendar(y)}`
+  };
+}
+
 let yl = { 354: 0, 355: 0 };
 for (let y = 1440; y < 1470; y++) yl[daysBetween(toGregorian(y, 1, 1), toGregorian(y + 1, 1, 1))]++;
 
@@ -444,5 +483,89 @@ ${[5, 4.75, 4.5, 4.25, 4, 3.75, 3.5, 3, 2.5, 2].map((g) => `<tr><td>${g.toFixed(
 </tbody></table></div>
 <p>لاحظ أن الفرق بين الطريقتين يكبر كلما انخفض المعدل: معدل 2.00 من 5 يصبح 1.00 بالطرح و1.60 بالتناسب.</p>
 <div class="note">عند التقديم على وظيفة أو ابتعاث أو دراسات عليا، استخدم الطريقة التي تحددها الجهة، أو أرفق وثيقة جامعتك الرسمية التي توضح النظام.</div>`
+  },
+  calendarGuide(1448),
+  calendarGuide(1449),
+  {
+    slug: 'working-days-guide', cat: 'dates', updated: '2026-12-10',
+    title: 'كيف تحسب أيام العمل بين تاريخين (بدون العطل)',
+    h1: 'كيف تحسب عدد أيام العمل بين تاريخين',
+    desc: 'طريقة حساب أيام الدوام بين تاريخين يدويًا: عدد الأسابيع الكاملة × أيام العمل، ثم الأيام المتبقية، ثم طرح العطلات الرسمية، مع مثال محلول.',
+    keywords: ['حساب ايام العمل', 'ايام الدوام', 'عدد ايام العمل في الشهر'],
+    tools: ['working-days-calculator', 'date-difference-calculator'], guides: ['days-between-dates', 'day-of-week-from-date'], faqs: ['weeks-in-year'],
+    body: `<p class="answer"><strong>الطريقة السريعة:</strong> احسب عدد الأسابيع الكاملة واضربه في أيام العمل الأسبوعية (5 غالبًا)، ثم أضف أيام العمل في الأيام المتبقية، ثم اطرح العطلات الرسمية التي تقع في أيام عمل.</p>
+<h2>مثال محلول</h2>
+<p>من الأحد 3 يناير 2027 إلى الخميس 28 يناير 2027 (شاملًا اليومين)، والعطلة الجمعة والسبت:</p>
+<ol><li>عدد الأيام: 26 يومًا.</li><li>الأسابيع الكاملة: 26 ÷ 7 = 3 أسابيع والباقي 5 أيام.</li><li>أيام العمل في 3 أسابيع: 3 × 5 = 15 يومًا.</li><li>الأيام الخمسة المتبقية (من الأحد 24 إلى الخميس 28) كلها أيام عمل: 15 + 5 = <b>20 يوم عمل</b>.</li><li>لو كان في المدة عطلة رسمية يوم اثنين مثلًا، تصبح 19 يومًا.</li></ol>
+<h2>كم يوم عمل في الشهر؟</h2>
+<p>مع عطلة يومين أسبوعيًا، الشهر من 30 يومًا فيه عادة 21 أو 22 يوم عمل، والشهر من 31 يومًا فيه 21 إلى 23 يومًا، حسب اليوم الذي يبدأ به الشهر. والسنة فيها نحو 260 إلى 262 يوم عمل قبل طرح العطلات الرسمية.</p>
+<h2>أخطاء شائعة</h2>
+<ul><li>نسيان تحديد هل يُحسب يوم البداية أو النهاية.</li><li>طرح عطلة رسمية تقع أصلًا في يوم عطلة أسبوعية، فتُطرح مرتين.</li><li>افتراض أن كل الجهات عطلتها الجمعة والسبت؛ بعض الجهات والدول تختلف.</li></ul>
+<p>لتجنب كل هذا استخدم <a href="../../tools/working-days-calculator/">حاسبة أيام العمل</a> واختر أيام عطلتك.</p>`
+  },
+  {
+    slug: 'length-units', cat: 'units', updated: '2026-12-10',
+    title: 'تحويل وحدات الطول: إنش، قدم، متر، ميل (جداول جاهزة)',
+    h1: 'تحويل وحدات الطول: إنش وقدم ومتر وميل',
+    desc: 'معاملات تحويل الطول الدقيقة: الإنش 2.54 سم، القدم 30.48 سم، الميل 1.609 كم، مع جداول جاهزة لتحويل الطول بالقدم إلى سم ومقاسات الشاشات.',
+    keywords: ['تحويل القدم الى سم', 'كم سم في الانش', 'تحويل الميل الى كيلو', 'الطول بالقدم'],
+    tools: ['unit-converter'], guides: ['area-units', 'temperature-conversion'], faqs: ['inch-to-cm', 'foot-to-meter'],
+    body: `<p class="answer"><strong>أهم ثلاثة أرقام:</strong> 1 إنش = 2.54 سم بالضبط، 1 قدم = 30.48 سم، 1 ميل = 1.609344 كم.</p>
+<h2>جدول المعاملات</h2>
+<div class="tbl-wrap"><table><thead><tr><th>من</th><th>إلى</th><th>اضرب في</th></tr></thead><tbody>
+<tr><td>إنش</td><td>سنتيمتر</td><td>2.54</td></tr><tr><td>سنتيمتر</td><td>إنش</td><td>0.3937</td></tr><tr><td>قدم</td><td>متر</td><td>0.3048</td></tr><tr><td>متر</td><td>قدم</td><td>3.2808</td></tr><tr><td>ياردة</td><td>متر</td><td>0.9144</td></tr><tr><td>ميل</td><td>كيلومتر</td><td>1.609344</td></tr><tr><td>كيلومتر</td><td>ميل</td><td>0.6214</td></tr><tr><td>ميل بحري</td><td>كيلومتر</td><td>1.852</td></tr>
+</tbody></table></div>
+<h2>الطول بالقدم والإنش إلى سنتيمتر</h2>
+<p>الطريقة: (الأقدام × 12 + الإنشات) × 2.54.</p>
+<div class="tbl-wrap"><table><thead><tr><th>الطول</th><th>بالسنتيمتر</th></tr></thead><tbody>
+${[[5, 0], [5, 3], [5, 6], [5, 8], [5, 10], [6, 0], [6, 2]].map(([f, i]) => `<tr><td>${f} قدم و${i} إنش</td><td>${((f * 12 + i) * 2.54).toFixed(1)} سم</td></tr>`).join('')}
+</tbody></table></div>
+<h2>مقاسات الشاشات</h2>
+<p>مقاس الشاشة هو طول القطر بالإنش.</p>
+<div class="tbl-wrap"><table><thead><tr><th>المقاس</th><th>القطر بالسنتيمتر</th></tr></thead><tbody>
+${[6.1, 13.3, 15.6, 27, 32, 43, 55, 65, 75].map((n) => `<tr><td>${n} إنش</td><td>${(n * 2.54).toFixed(1)} سم</td></tr>`).join('')}
+</tbody></table></div>`
+  },
+  {
+    slug: 'area-units', cat: 'units', updated: '2026-12-10',
+    title: 'وحدات المساحة: متر مربع، دونم، فدان، هكتار وكيف تحوّل بينها',
+    h1: 'وحدات المساحة: المتر المربع والدونم والفدان والهكتار',
+    desc: 'كم مترًا مربعًا في الدونم والفدان والهكتار والإيكر؟ جدول تحويل وحدات المساحة الشائعة في العالم العربي، وكيف تحسب مساحة أرض مستطيلة.',
+    keywords: ['كم متر في الدونم', 'كم متر في الفدان', 'الهكتار', 'وحدات المساحة'],
+    tools: ['unit-converter'], guides: ['length-units'], faqs: ['foot-to-meter'],
+    body: `<p class="answer"><strong>باختصار:</strong> الدونم المتري = 1,000 م²، الفدان المصري ≈ 4,200.83 م²، الهكتار = 10,000 م²، الإيكر ≈ 4,046.86 م².</p>
+<h2>جدول التحويل</h2>
+<div class="tbl-wrap"><table><thead><tr><th>الوحدة</th><th>بالمتر المربع</th><th>أين تُستخدم</th></tr></thead><tbody>
+<tr><td>متر مربع</td><td>1</td><td>الوحدة الأساسية في العقارات والبناء</td></tr>
+<tr><td>دونم (متري)</td><td>1,000</td><td>الأردن وفلسطين وسوريا والعراق</td></tr>
+<tr><td>إيكر</td><td>4,046.86</td><td>الولايات المتحدة وبريطانيا</td></tr>
+<tr><td>فدان مصري</td><td>4,200.83 تقريبًا</td><td>مصر والسودان</td></tr>
+<tr><td>هكتار</td><td>10,000</td><td>الزراعة والإحصاءات الدولية</td></tr>
+<tr><td>كيلومتر مربع</td><td>1,000,000</td><td>مساحات المدن والدول</td></tr>
+</tbody></table></div>
+<div class="note">بعض الوحدات التقليدية اختلفت قيمتها تاريخيًا من بلد لآخر، مثل الدونم العثماني القديم. في المعاملات الرسمية اعتمد القيمة التي يذكرها صك الملكية أو الجهة المختصة.</div>
+<h2>حساب مساحة أرض مستطيلة</h2>
+<p class="formula">المساحة = الطول × العرض</p>
+<p>مثال: أرض 25 م × 40 م = 1,000 م² = دونم واحد = 0.1 هكتار. وإذا كانت الأبعاد بالقدم، حوّل كل بُعد إلى متر أولًا (× 0.3048) أو حوّل الناتج بالقدم المربع (× 0.0929).</p>
+<h2>تحويلات سريعة</h2>
+<ul><li>هكتار = 10 دونمات.</li><li>فدان مصري ≈ 4.2 دونم.</li><li>1 م² ≈ 10.764 قدم مربع.</li></ul>`
+  },
+  {
+    slug: 'temperature-conversion', cat: 'units', updated: '2026-12-10',
+    title: 'تحويل درجة الحرارة من فهرنهايت إلى مئوية والعكس (جدول ومعادلة)',
+    h1: 'تحويل درجة الحرارة بين الفهرنهايت والمئوية',
+    desc: 'معادلة تحويل الفهرنهايت إلى سيلسيوس والعكس مع طريقة ذهنية سريعة وجدول جاهز لدرجات الطقس والطبخ والأفران.',
+    keywords: ['تحويل فهرنهايت الى مئوية', 'فهرنهايت', 'سيلسيوس', 'درجة الحرارة'],
+    tools: ['unit-converter'], guides: ['length-units'], faqs: [],
+    body: `<p class="answer"><strong>المعادلة:</strong> المئوية = (فهرنهايت − 32) × 5 ÷ 9. والعكس: فهرنهايت = مئوية × 9 ÷ 5 + 32.</p>
+<h2>طريقة ذهنية تقريبية</h2>
+<p>من فهرنهايت إلى مئوية: اطرح 30 ثم اقسم على 2. مثال: 80°F ← (80 − 30) ÷ 2 = 25°C، والقيمة الدقيقة 26.7°C. تصلح للطقس فقط، ويزيد خطؤها في الدرجات العالية مثل حرارة الفرن.</p>
+<h2>جدول جاهز</h2>
+<div class="tbl-wrap"><table><thead><tr><th>فهرنهايت</th><th>مئوية</th><th>مثال</th></tr></thead><tbody>
+${[[32, 'تجمد الماء'], [50, 'جو بارد'], [68, 'حرارة الغرفة تقريبًا'], [86, 'جو دافئ'], [98.6, 'حرارة الجسم المعتادة تقريبًا'], [104, 'صيف حار'], [122, 'ذروة الصيف في الخليج'], [212, 'غليان الماء عند مستوى البحر'], [350, 'فرن متوسط'], [400, 'فرن حار'], [450, 'فرن حار جدًا']].map(([f, n]) => `<tr><td>${f}°F</td><td>${((f - 32) * 5 / 9).toFixed(1).replace('.0', '')}°C</td><td>${n}</td></tr>`).join('')}
+</tbody></table></div>
+<h2>الكلفن</h2>
+<p>الكلفن وحدة علمية تبدأ من الصفر المطلق: K = °C + 273.15. لا تُكتب معها كلمة «درجة».</p>
+<div class="note">للحرارة الطبية استخدم ميزان الحرارة واتبع إرشادات الطبيب. الجدول هنا للتحويل الحسابي فقط.</div>`
   }
 ];

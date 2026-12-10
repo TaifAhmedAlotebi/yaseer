@@ -142,6 +142,35 @@ await page.waitForTimeout(100);
 expect('search normalizes ه/ة', (await page.locator('.hero .s-results').innerText()).includes('ضريبة'));
 expect('today widget', (await text('[data-hijri]')).includes('هـ'));
 
+// Unit converter
+current = 'units'; await page.goto(BASE + 'tools/unit-converter/');
+await page.selectOption('#u-cat', 'length'); await page.selectOption('#u-from', 'ft'); await page.selectOption('#u-to', 'm'); await page.fill('#u-val', '1');
+expect('1 ft = 0.3048 m', (await text('#u-out')).includes('0.3048'));
+await page.selectOption('#u-cat', 'temperature'); await page.selectOption('#u-from', 'c'); await page.selectOption('#u-to', 'f'); await page.fill('#u-val', '100');
+expect('100 C = 212 F', (await text('#u-out')).includes('212'));
+await page.click('#u-swap');
+expect('swap keeps value, F->C', (await text('#u-out')).includes('37.777778'));
+
+// Working days
+current = 'workdays'; await page.goto(BASE + 'tools/working-days-calculator/');
+await page.fill('#wd-from', '2027-01-03'); await page.fill('#wd-to', '2027-01-28');
+if (!(await page.isChecked('#wd-inc'))) await page.check('#wd-inc');
+await page.click('#wd-btn');
+expect('Jan 3-28 2027 = 20 work days', (await text('#wd-out')).includes('20 يوم عمل'), (await text('#wd-out')).slice(0, 80));
+await page.fill('#wd-hol', '2027-01-04');
+await page.click('#wd-btn');
+expect('holiday removes one day', (await text('#wd-out')).includes('19 يوم عمل'));
+
+// Hijri calendar
+current = 'hcal'; await page.goto(BASE + 'tools/hijri-calendar/?y=1448&m=9');
+expect('Ramadan 1448 title', (await text('#hc-title')).includes('رمضان 1448'));
+const firstCell = await page.locator('#hc-grid tbody td:has(b)').first().innerText();
+expect('1 Ramadan 1448 = 8 Feb', firstCell.includes('8') && firstCell.includes('فبراير'), firstCell);
+const cellCount = await page.locator('#hc-grid tbody td:has(b)').count();
+expect('Ramadan 1448 has 29/30 cells', cellCount === 29 || cellCount === 30, String(cellCount));
+await page.click('#hc-next');
+expect('next month = Shawwal', (await text('#hc-title')).includes('شوال'));
+
 // Mobile menu
 current = 'mobile';
 await page.setViewportSize({ width: 390, height: 844 });
@@ -151,7 +180,7 @@ await page.click('.menu-btn');
 expect('mobile menu opens', await page.locator('#mnav').isVisible());
 const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
 expect('no horizontal overflow on mobile (tools)', !overflow);
-for (const p of ['tools/gpa-calculator/', 'guides/hijri-year-table/', 'tools/ramadan-countdown/', '']) {
+for (const p of ['tools/hijri-calendar/', 'tools/unit-converter/', 'tools/working-days-calculator/', 'tools/gpa-calculator/', 'guides/hijri-year-table/', 'tools/ramadan-countdown/', '']) {
   await page.goto(BASE + p);
   const o = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => e.getBoundingClientRect().right > window.innerWidth + 1 && !e.closest('.tbl-wrap,.tabs,.chips')).map((e) => e.tagName + '.' + e.className).slice(0, 3));
   expect(`no overflow on mobile ${p || 'home'}`, o.length === 0, o.join(','));
