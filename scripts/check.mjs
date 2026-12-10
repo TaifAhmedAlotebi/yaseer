@@ -7,7 +7,7 @@ import { site } from '../src/site.mjs';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const base = site.basePath;
 const files = [];
-(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : f.endsWith('.html') && files.push(p); } })(root);
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : f.endsWith('.html') && !/^google[0-9a-f]+\.html$/.test(f) && files.push(p); } })(root);
 
 const errors = [];
 const titles = new Map(), descs = new Map();
