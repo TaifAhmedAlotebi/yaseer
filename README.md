@@ -9,7 +9,7 @@
 - مولّد مواقع ثابتة بسيط بلغة Node.js **بدون أي اعتماديات** (`scripts/build.mjs`).
 - كل أداة سكربت ES module صغير يعمل في المتصفح. التحويل الهجري يستخدم تقويم `islamic-umalqura` المدمج في المتصفح (ICU).
 - CSS واحد مضمّن في كل صفحة، وخط IBM Plex Sans Arabic مستضاف محليًا (رخصة OFL).
-- النشر تلقائي عبر GitHub Actions إلى GitHub Pages عند كل push، وإعادة بناء أسبوعية.
+- النشر تلقائي: GitHub Actions يبني الموقع ويختبره عند كل push (وأسبوعيًا) ثم ينشر dist/ في فرع gh-pages الذي يخدمه GitHub Pages.
 
 ## الأوامر
 

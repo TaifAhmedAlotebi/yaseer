@@ -17,6 +17,7 @@ const base = site.basePath;
 const u = (p = '') => base + p.replace(/^\//, '');
 const abs = (p = '') => site.origin + u(p);
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const countAr = (n, [one, two, few, many]) => (n === 1 ? one : n === 2 ? two : n % 100 >= 3 && n % 100 <= 10 ? `${n} ${few}` : `${n} ${many}`);
 const strip = (h) => String(h).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
 
 const catBySlug = Object.fromEntries(categories.map((c) => [c.slug, c]));
@@ -174,7 +175,7 @@ cpSync(join(root, 'src/static'), out, { recursive: true });
   <section class="sec" aria-labelledby="h-tools"><div class="sec-h"><h2 id="h-tools">كل الأدوات</h2><a href="${u('tools/')}">عرض حسب القسم ←</a></div>
     <div class="grid g3">${tools.map(toolCard).join('')}</div></section>
   <section class="sec" aria-labelledby="h-cats"><div class="sec-h"><h2 id="h-cats">الأقسام</h2></div>
-    <div class="grid">${categories.map((c) => `<a class="card cat-card" href="${u(`category/${c.slug}/`)}"><span class="ico">${icons[c.icon]}</span><span><h3>${c.name}</h3><p>${c.desc}</p></span><span class="count">${tools.filter((t) => t.cat === c.slug).length} أدوات · ${guides.filter((g) => g.cat === c.slug).length} أدلة</span></a>`).join('')}</div></section>
+    <div class="grid">${categories.map((c) => `<a class="card cat-card" href="${u(`category/${c.slug}/`)}"><span class="ico">${icons[c.icon]}</span><span><h3>${c.name}</h3><p>${c.desc}</p></span><span class="count">${countAr(tools.filter((t) => t.cat === c.slug).length, ['أداة واحدة', 'أداتان', 'أدوات', 'أداة'])} · ${countAr(guides.filter((g) => g.cat === c.slug).length, ['دليل واحد', 'دليلان', 'أدلة', 'دليلًا'])}</span></a>`).join('')}</div></section>
   <section class="sec" aria-labelledby="h-guides"><div class="sec-h"><h2 id="h-guides">أدلة عملية</h2><a href="${u('guides/')}">كل الأدلة ←</a></div>
     ${listLinks(guides.slice(0, 8).map((g) => [`guides/${g.slug}/`, g.h1, catBySlug[g.cat].name]))}</section>
   <section class="sec" aria-labelledby="h-faq"><div class="sec-h"><h2 id="h-faq">إجابات سريعة</h2><a href="${u('faq/')}">كل الأسئلة ←</a></div>
