@@ -1,0 +1,11 @@
+{
+  "name": "yaseer",
+  "private": true,
+  "type": "module",
+  "description": "يسير — أدوات عربية دقيقة للتاريخ والحسابات اليومية",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/check.mjs",
+    "test": "node scripts/build.mjs && node scripts/check.mjs && node scripts/test-libs.mjs && node scripts/e2e.mjs"
+  }
+}
