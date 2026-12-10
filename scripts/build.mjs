@@ -301,6 +301,7 @@ Sitemap: ${abs('sitemap.xml')}
 `);
 writeFileSync(join(out, 'site.webmanifest'), JSON.stringify({ name: `${site.name} — ${site.nameEn}`, short_name: site.name, lang: 'ar', dir: 'rtl', start_url: u(), scope: u(), display: 'standalone', background_color: '#f6f6f3', theme_color: '#0d6e5f', icons: [{ src: u('icon-192.png'), sizes: '192x192', type: 'image/png' }, { src: u('icon-512.png'), sizes: '512x512', type: 'image/png' }] }));
 writeFileSync(join(out, '.nojekyll'), '');
+if (site.customDomain) writeFileSync(join(out, 'CNAME'), site.customDomain + '\n');
 if (site.adsenseClient) writeFileSync(join(out, 'ads.txt'), `google.com, ${site.adsenseClient.replace('ca-', '')}, DIRECT, f08c47fec0942fa0\n`);
 
 console.log(`Built ${pages.length} indexable pages -> dist/ (${tools.length} tools, ${guides.length} guides, ${faqs.length} faq)`);

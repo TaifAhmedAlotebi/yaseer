@@ -4,11 +4,13 @@ export const site = {
   nameEn: 'Yaseer',
   tagline: 'أدوات عربية دقيقة للتاريخ والحسابات اليومية',
   description: 'يسير: أدوات مجانية بالعربية لتحويل التاريخ الهجري والميلادي، حساب العمر، النسبة المئوية، ضريبة القيمة المضافة، كتابة الأرقام بالحروف، المعدل الجامعي وعدّ الكلمات. تعمل فورًا في المتصفح.',
-  origin: process.env.SITE_ORIGIN || 'https://taifahmedalotebi.github.io',
-  basePath: process.env.SITE_BASE || '/yaseer/',
+  origin: process.env.SITE_ORIGIN || 'https://yaseertools.com',
+  basePath: process.env.SITE_BASE || '/',
   lang: 'ar',
   locale: 'ar_SA',
   repo: 'https://github.com/TaifAhmedAlotebi/yaseer',
+  // Custom domain served by GitHub Pages (written to dist/CNAME). Empty when serving from github.io.
+  customDomain: process.env.SITE_DOMAIN ?? 'yaseertools.com',
   // Paste the content value of Google's <meta name="google-site-verification"> here (or set the env var).
   googleVerification: process.env.GOOGLE_SITE_VERIFICATION || '',
   // Set to your real publisher id (ca-pub-XXXX) only after AdSense approval. Empty = no ad code is output.
