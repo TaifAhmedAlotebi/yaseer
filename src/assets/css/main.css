@@ -212,3 +212,21 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);b
 .err-page .code{font-size:4rem;font-weight:700;color:var(--brand)}
 @media print{.hdr,.ftr,.aside,.cta,.search-dlg{display:none!important}body{background:#fff}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Hijri month calendar */
+.cal-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px}
+.cal-nav .field{margin:0;flex:1;min-width:120px}
+.cal-title{font-size:1.15rem;font-weight:700;margin:10px 0}
+.cal-title small{font-weight:400;color:var(--muted);font-size:.9rem}
+.cal{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+.cal th{font-size:.78rem;color:var(--muted);font-weight:700;padding:4px 0}
+.cal td{background:#fff;border:1px solid var(--line);border-radius:10px;height:58px;vertical-align:top;padding:6px;text-align:start}
+.cal td:empty{background:transparent;border:0}
+.cal td b{display:block;font-size:1.1rem;line-height:1.2}
+.cal td span{display:block;font-size:.72rem;color:var(--muted);line-height:1.3}
+.cal td.today{background:var(--brand);border-color:var(--brand)}
+.cal td.today b,.cal td.today span{color:#fff}
+@media(max-width:420px){.cal{border-spacing:2px}.cal td{padding:4px;height:52px}.cal td b{font-size:1rem}.cal th{font-size:.7rem}}
+.weekdays{display:flex;flex-wrap:wrap;gap:6px}
+.weekdays label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line-2);border-radius:999px;padding:6px 12px;font-size:.9rem;cursor:pointer;background:#fff}
+.weekdays input{accent-color:var(--brand)}

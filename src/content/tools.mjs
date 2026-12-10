@@ -368,5 +368,103 @@ export const tools = [
       ['هل المواد الراسبة تدخل في المعدل؟', 'في أغلب اللوائح نعم، تُحسب بنقطة 1 (نظام 5) أو 0 (نظام 4) حتى تُعاد. راجع لائحة جامعتك لأن بعضها يستبدل الدرجة عند الإعادة.'],
       ['هل الحاسبة رسمية؟', 'لا، هي أداة تقديرية. المعدل الرسمي هو ما يظهر في نظام جامعتك.']
     ]
+  },
+  {
+    slug: 'hijri-calendar', cat: 'dates', icon: 'grid', updated: '2026-12-10',
+    short: 'التقويم الهجري الشهري',
+    cardDesc: 'تقويم شهري هجري بأم القرى مع التاريخ الميلادي لكل يوم.',
+    title: 'التقويم الهجري: تقويم شهري بأم القرى مع الميلادي (قابل للطباعة)',
+    h1: 'التقويم الهجري الشهري مع الميلادي',
+    desc: 'اعرض أي شهر هجري كتقويم كامل بتقويم أم القرى مع التاريخ الميلادي الموافق لكل يوم، وتنقّل بين الأشهر والسنوات واطبع التقويم.',
+    lead: 'اختر الشهر والسنة، أو تنقّل بالأسهم. اليوم الحالي مظلل، وتحت كل يوم هجري تاريخه الميلادي.',
+    keywords: ['التقويم الهجري', 'تقويم ام القرى', 'تقويم 1448', 'التقويم الهجري والميلادي', 'calendar'],
+    tools: ['hijri-gregorian-converter', 'ramadan-countdown', 'working-days-calculator'],
+    guides: ['hijri-calendar-1448', 'hijri-calendar-1449', 'hijri-months'],
+    faqs: ['days-in-hijri-month', 'current-hijri-year'],
+    ui: `<div class="cal-nav">
+      <button class="btn ghost sm" id="hc-next" type="button" aria-label="الشهر التالي">التالي ←</button>
+      <div class="field"><label for="hc-month">الشهر</label><select id="hc-month"></select></div>
+      <div class="field"><label for="hc-year">السنة</label><input id="hc-year" type="number" inputmode="numeric" min="1300" max="1600"></div>
+      <button class="btn ghost sm" id="hc-prev" type="button" aria-label="الشهر السابق">→ السابق</button>
+    </div>
+    <p class="cal-title" id="hc-title" aria-live="polite"></p>
+    <table class="cal" id="hc-grid"></table>
+    <div class="actions" style="margin-top:12px"><button class="btn ghost sm" id="hc-today" type="button">الشهر الحالي</button><button class="btn ghost sm" id="hc-print" type="button">طباعة</button></div>`,
+    body: `<h2>كيف تقرأ التقويم؟</h2>
+<ul><li>الرقم الكبير هو اليوم الهجري، والرقم الصغير تحته هو اليوم الميلادي الموافق.</li><li>يظهر اسم الشهر الميلادي في أول يوم من الشهر الهجري، وعند بداية كل شهر ميلادي.</li><li>الأسبوع يبدأ يوم الأحد، كما في التقاويم الرسمية الشائعة في السعودية.</li></ul>
+<h2>طباعة التقويم</h2>
+<p>اضغط «طباعة» لتحصل على صفحة نظيفة فيها التقويم والشرح فقط، بدون القوائم. ولتقويم السنة كاملة في صفحة واحدة راجع <a href="../../guides/hijri-calendar-1448/">تقويم 1448 هـ كاملًا</a>.</p>
+<h2>دقة التواريخ</h2>
+<p>التقويم محسوب من تقويم أم القرى المدمج في المتصفح، وهو التقويم الرسمي للمعاملات في السعودية. أيام رمضان وشوال وذي الحجة قد تبدأ فعليًا بالرؤية بفارق يوم.</p>`,
+    faq: [
+      ['هل يمكن عرض سنوات قديمة؟', 'نعم، من 1300 هـ حتى 1600 هـ. اكتب السنة في خانة السنة.'],
+      ['لماذا يختلف عدد أيام الأشهر بين السنوات؟', 'الشهر الهجري 29 أو 30 يومًا حسب الحساب الفلكي لبداية الشهر، ولا يوجد ترتيب ثابت في تقويم أم القرى.']
+    ]
+  },
+  {
+    slug: 'working-days-calculator', cat: 'dates', icon: 'briefcase', updated: '2026-12-10',
+    short: 'حاسبة أيام العمل',
+    cardDesc: 'عدد أيام الدوام بين تاريخين بدون العطل، أو موعد بعد عدد أيام عمل.',
+    title: 'حاسبة أيام العمل: عدد أيام الدوام بين تاريخين بدون العطل',
+    h1: 'حاسبة أيام العمل بين تاريخين',
+    desc: 'احسب عدد أيام العمل بين تاريخين مع استبعاد عطلة نهاية الأسبوع (الجمعة والسبت أو أي أيام تختارها) والعطلات الرسمية، أو اعرف التاريخ بعد عدد أيام عمل.',
+    lead: 'اختر التاريخين وأيام العطلة الأسبوعية، وأضف العطلات الرسمية إن وجدت. تحصل على عدد أيام الدوام الفعلية.',
+    keywords: ['ايام العمل', 'حساب ايام الدوام', 'ايام العمل بين تاريخين', 'working days'],
+    tools: ['date-difference-calculator', 'hijri-calendar'],
+    guides: ['working-days-guide', 'days-between-dates'],
+    faqs: ['weeks-in-year'],
+    ui: `${tabsHtml([['count', 'عدد أيام العمل'], ['add', 'التاريخ بعد أيام عمل']])}
+    <div data-panel="count"><div class="row c2"><div class="field"><label for="wd-from">من تاريخ</label><input id="wd-from" type="date"></div><div class="field"><label for="wd-to">إلى تاريخ</label><input id="wd-to" type="date"></div></div>
+    <div class="field"><label style="font-weight:400"><input id="wd-inc" type="checkbox" checked> احسب يوم النهاية ضمن المدة</label></div>
+    <button class="btn" id="wd-btn" type="button">احسب أيام العمل</button></div>
+    <div data-panel="add" hidden><div class="row c2"><div class="field"><label for="wa-from">تاريخ البداية</label><input id="wa-from" type="date"></div><div class="field"><label for="wa-n">عدد أيام العمل</label><input id="wa-n" type="number" inputmode="numeric" value="10" min="1"></div></div>
+    <button class="btn" id="wa-btn" type="button">احسب التاريخ</button></div>
+    <div class="field" style="margin-top:16px"><span class="lbl">أيام العطلة الأسبوعية</span><div class="weekdays">${['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'].map((d, i) => `<label><input type="checkbox" data-wkd value="${i}"${i >= 5 ? ' checked' : ''}> ${d}</label>`).join('')}</div></div>
+    <div class="field"><label for="wd-hol">عطلات رسمية (اختياري)</label><textarea id="wd-hol" class="ltr" style="min-height:70px;direction:ltr;text-align:left" placeholder="2027-02-23&#10;2027-03-10"></textarea><small>تاريخ في كل سطر بصيغة سنة-شهر-يوم. العطلة التي تقع في يوم عطلة أسبوعية لا تُحسب مرتين.</small></div>
+    <div class="result" id="wd-out" aria-live="polite" hidden></div>`,
+    body: `<h2>متى تحتاجها؟</h2>
+<ul><li>حساب مدة تنفيذ مشروع أو طلب بأيام العمل.</li><li>معرفة عدد أيام الدوام في شهر أو فصل دراسي.</li><li>معرفة موعد انتهاء مهلة محددة بأيام عمل، مثل «خلال 10 أيام عمل».</li></ul>
+<h2>كيف تحسب الأداة؟</h2>
+<p>تمرّ على كل يوم بين التاريخين، وتستبعد أيام العطلة الأسبوعية التي اخترتها، ثم التواريخ التي أدخلتها كعطلات. الافتراضي الجمعة والسبت، ويمكنك تغييرهما حسب جهة عملك أو بلدك.</p>
+<h2>مثال</h2>
+<p>من الأحد 3 يناير 2027 إلى الخميس 28 يناير 2027 مع احتساب يوم النهاية وعطلة الجمعة والسبت: 26 يومًا، منها 6 أيام عطلة أسبوعية، فتبقى <b>20 يوم عمل</b>.</p>
+<div class="note">المهل النظامية والتعاقدية قد يكون لها طريقة احتساب محددة، مثل استبعاد يوم البداية أو تمديد المهلة إذا انتهت في عطلة. راجع النص الذي يحدد المهلة.</div>
+<p>الشرح الكامل في <a href="../../guides/working-days-guide/">كيف تحسب أيام العمل</a>.</p>`,
+    faq: [
+      ['هل تضيف الأداة العطلات الرسمية تلقائيًا؟', 'لا، لأن مواعيدها تختلف بين الدول والجهات وبعضها يُعلن قبلها بفترة قصيرة. أضفها يدويًا في خانة العطلات.'],
+      ['هل يُحسب يوم البداية في «التاريخ بعد أيام عمل»؟', 'لا. نبدأ العد من اليوم التالي لتاريخ البداية، وهي الطريقة الشائعة في المهل.']
+    ]
+  },
+  {
+    slug: 'unit-converter', cat: 'units', icon: 'ruler', updated: '2026-12-10',
+    short: 'تحويل الوحدات',
+    cardDesc: 'الطول والوزن والمساحة والحجم والسرعة ودرجة الحرارة.',
+    title: 'تحويل الوحدات: الطول والوزن والمساحة والحرارة بالعربي',
+    h1: 'محول الوحدات',
+    desc: 'حوّل بين وحدات الطول (قدم، إنش، متر، ميل) والوزن (باوند، كيلو، أونصة) والمساحة (متر مربع، دونم، فدان، هكتار) والحجم والسرعة ودرجة الحرارة فورًا.',
+    lead: 'اختر نوع القياس والوحدتين واكتب القيمة. تظهر النتيجة مع جدول يحوّل القيمة نفسها إلى كل الوحدات الأخرى.',
+    keywords: ['تحويل الوحدات', 'تحويل القدم الى متر', 'باوند كيلو', 'انش سم', 'فهرنهايت', 'دونم', 'فدان'],
+    tools: ['percentage-calculator'],
+    guides: ['length-units', 'area-units', 'temperature-conversion'],
+    faqs: ['inch-to-cm', 'pound-to-kg', 'foot-to-meter'],
+    ui: `<div class="field"><label for="u-cat">نوع القياس</label><select id="u-cat"><option value="length">الطول</option><option value="weight">الوزن</option><option value="area">المساحة</option><option value="volume">الحجم والسعة</option><option value="speed">السرعة</option><option value="temperature">درجة الحرارة</option></select></div>
+    <div class="row c2"><div class="field"><label for="u-val">القيمة</label><input id="u-val" type="text" inputmode="decimal" value="1"></div><div class="field"><label for="u-from">من</label><select id="u-from"></select></div></div>
+    <div class="row c2"><div class="field"><label for="u-to">إلى</label><select id="u-to"></select></div><div class="field"><span class="lbl">&nbsp;</span><button class="btn ghost" id="u-swap" type="button">⇄ اعكس الوحدتين</button></div></div>
+    <div class="result" id="u-out" aria-live="polite" hidden></div>`,
+    body: `<h2>معاملات التحويل المستخدمة</h2>
+<div class="tbl-wrap"><table><thead><tr><th>الوحدة</th><th>تساوي</th><th>ملاحظة</th></tr></thead><tbody>
+<tr><td>1 إنش</td><td>2.54 سم</td><td>تعريف دولي دقيق</td></tr><tr><td>1 قدم</td><td>30.48 سم</td><td>12 إنش</td></tr><tr><td>1 ميل</td><td>1.609344 كم</td><td>دقيق</td></tr>
+<tr><td>1 باوند</td><td>0.45359237 كغ</td><td>تعريف دولي دقيق</td></tr><tr><td>1 أونصة</td><td>28.3495 غرام</td><td>أونصة الوزن العادية</td></tr>
+<tr><td>1 دونم</td><td>1000 م²</td><td>الدونم المتري المستخدم في الشام والعراق</td></tr><tr><td>1 فدان مصري</td><td>4200.83 م² تقريبًا</td><td>القيمة الشائعة في مصر</td></tr><tr><td>1 هكتار</td><td>10,000 م²</td><td>دقيق</td></tr>
+<tr><td>1 غالون أمريكي</td><td>3.785 لتر</td><td>البريطاني 4.546 لتر</td></tr>
+</tbody></table></div>
+<h2>درجة الحرارة</h2>
+<p class="formula">°C = (°F − 32) × 5 ÷ 9 &nbsp;&nbsp;|&nbsp;&nbsp; °F = °C × 9 ÷ 5 + 32 &nbsp;&nbsp;|&nbsp;&nbsp; K = °C + 273.15</p>
+<p>جداول جاهزة في أدلة <a href="../../guides/length-units/">وحدات الطول</a> و<a href="../../guides/area-units/">وحدات المساحة</a> و<a href="../../guides/temperature-conversion/">تحويل الحرارة</a>.</p>
+<div class="note">في المطبخ: الكوب هنا 250 مل والملعقة الكبيرة 15 مل، وهي القيم المترية الشائعة. الكوب الأمريكي نحو 240 مل، فقد تختلف الوصفات قليلًا.</div>`,
+    faq: [
+      ['هل يمكن مشاركة نتيجة التحويل؟', 'نعم، الرابط في المتصفح يتغير مع كل تحويل، فانسخه وأرسله ليفتح على النتيجة نفسها.'],
+      ['لماذا يختلف الفدان والدونم بين الدول؟', 'هي وحدات تقليدية تختلف قيمتها تاريخيًا بين البلدان. نستخدم القيم الشائعة حاليًا ونذكرها في الجدول.']
+    ]
   }
 ];
